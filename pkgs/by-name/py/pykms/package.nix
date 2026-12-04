@@ -29,25 +29,25 @@ let
     db=''${1:-/var/lib/pykms/clients.db}
 
     if [ ! -e $db ] ; then
-      ${lib.getBin sqlite}/bin/sqlite3 $db < ${dbSql}
+      ${lib.getExe sqlite} $db < ${dbSql}
     fi
   '';
 
 in
 pypkgs.buildPythonApplication (finalAttrs: {
   pname = "pykms";
-  version = "0-unstable-2024-07-06";
+  version = "1.0.1";
 
   src = fetchFromGitHub {
     owner = "Py-KMS-Organization";
     repo = "py-kms";
-    rev = "465f4d14c728819d4eb00e3419bd1cb98af7f81c";
-    hash = "sha256-/XbMbcBcZPO7joHyaprJ29Cq4gNpuuzTzj2x1XDIyj8=";
+    rev = "b0e1615dec06293c927625006a99e6ec54a001aa";
+    hash = "sha256-a00KlExixuv59Rq5lq+pJ1L3GezhWvmHvDvTarH0yAQ=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/py-kms";
 
-  propagatedBuildInputs = with pypkgs; [
+  dependencies = with pypkgs; [
     systemd-python
     pytz
     tzlocal
@@ -100,5 +100,6 @@ pypkgs.buildPythonApplication (finalAttrs: {
       peterhoeg
       zopieux
     ];
+    mainProgram = "server";
   };
 })
